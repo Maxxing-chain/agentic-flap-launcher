@@ -2,7 +2,7 @@
 
 BNB Chain 上的公开中转合约：任意 [Binance Agentic Wallet](https://web3.binance.com) 都可以请求发 Flap Tax Token V3，任意普通钱包都可以完成真正的造币交易。
 
-已在 BSC 主网部署，源码 MIT 开源。
+已在 BSC 主网部署，源码 MIT 开源。也可作为 Agent Skill 安装（见下方）。
 
 ## 主网地址
 
@@ -53,6 +53,16 @@ msg.value = 0.01 BNB 创建费 + portalValue + executorFunding
 - **BNB**：`quoteToken = address(0)`，`quoteAmt = portalValue`（推荐）
 - **ERC-20**：Agent 先 `approve` 本合约，执行时精确 `transferFrom`。不支持 fee-on-transfer，也不支持 `permitData`
 - Flap 当前曲线文档写过的 BSC 底池主要是 **BNB** 和 **USD1 / lisUSD**，随机代币当底池通常会失败
+
+## 安装为 Skill Hub 技能
+
+任何兼容 [Binance Skills Hub](https://www.binance.com/en/skills) 的 Agent（Cursor、Claude Code、OpenClaw）都可以装这份技能，用自然语言走 `requestLaunch`：
+
+```bash
+npx skills add https://github.com/Maxxing-chain/agentic-flap-launcher/tree/master/skills/flap-tax-launcher
+```
+
+技能正文在 [`skills/flap-tax-launcher/SKILL.md`](skills/flap-tax-launcher/SKILL.md)。上官方市场需要向 [`binance/binance-skills-hub`](https://github.com/binance/binance-skills-hub) 提 PR；不合并也能从本仓库直接安装。
 
 ## 使用教程
 
